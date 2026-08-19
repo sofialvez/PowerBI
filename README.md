@@ -65,7 +65,7 @@ Los nombres técnicos originales fueron reemplazados por nombres descriptivos y 
 | `PROV_CLI`      | `provincia_cliente`    |
 | `SEG_CLI`       | `segmento_cliente`     |
 | `FLG_ACT`       | `cliente_activo`       |
-| `F_ALTA_CLI`    | `fecha_alta_cliente`   |
+| `F_ALTA_CLI`    | `fechaalta_cliente`   |
 | `F_VTA`         | `fecha_venta`          |
 | `COD_PROD`      | `codigo_producto`      |
 | `DESC_PROD`     | `descripcion_producto` |
@@ -116,10 +116,10 @@ En particular, las fechas fueron convertidas desde su formato original para que 
 
 Durante la revisión del archivo se encontraron diferentes cantidades de valores faltantes:
 
-* `MAIL_CLI`: **95 valores nulos**
-* `TEL_CLI`: **166 valores nulos**
-* `DTO_PCT`: **50 valores nulos**
-* `TOT_VTA`: **46 valores nulos**
+* `email_cliente`: **95 valores nulos**
+* `telefono_cliente`: **166 valores nulos**
+* `descuento_porcentaje`: **50 valores nulos**
+* `total_venta`: **46 valores nulos**
 
 No todos los valores nulos fueron tratados de la misma manera, ya que la decisión depende del significado de cada campo.
 
@@ -194,6 +194,17 @@ Contiene información propia de cada cliente:
 
 Se utilizó `codigo_cliente` como identificador del cliente y se eliminaron duplicados para obtener una única fila por cliente.
 
+### Tabla `Productos`
+
+Contiene información propia de cada cliente:
+
+* `codigo_producto`
+* `descripcion_producto`
+* `rubro_producto`
+* `precio_unitario`
+
+Se utilizó `codigo_producto` como identificador del producto y se eliminaron duplicados para obtener una única fila por producto.
+
 ### Tabla `Ventas`
 
 Contiene la información correspondiente a cada operación:
@@ -201,9 +212,6 @@ Contiene la información correspondiente a cada operación:
 * `codigo_operacion`
 * `codigo_cliente`
 * `fecha_venta`
-* `codigo_producto`
-* `descripcion_producto`
-* `rubro_producto`
 * `cantidad`
 * `precio_unitario`
 * `descuento_porcentaje`
@@ -211,13 +219,13 @@ Contiene la información correspondiente a cada operación:
 * `codigo_moneda`
 * `canal_venta`
 
-La columna `codigo_cliente` funciona como vínculo entre ambas tablas.
+Las columna `codigo_cliente` y `codigo_producto` funcionan como vínculo entre las tablas.
 
 La relación conceptual queda de la siguiente manera:
 
-`Clientes (1) → (N) Ventas`
+`Clientes (1) → (N) Ventas (N) ← (1) productos `
 
-Esto significa que un cliente puede realizar varias operaciones, mientras que cada operación corresponde a un único cliente.
+Esto significa que un cliente puede realizar varias operaciones, asi como un producto puede tener varias ventas, mientras que cada operación corresponde a un único cliente / producto.
 
 ---
 
@@ -252,9 +260,13 @@ El resultado está compuesto por:
 
 Tabla con información única y descriptiva de cada cliente.
 
+### `Productos`
+
+Tabla con información única y descriptiva de cada producto.
+
 ### `Ventas`
 
-Tabla con las operaciones comerciales, cantidades, importes, productos, fechas y canales de venta.
+Tabla con las operaciones comerciales, cantidades, importes, fechas y canales de venta.
 
 La separación permite evitar la repetición innecesaria de información de los clientes en cada transacción y facilita la construcción posterior del modelo y de las visualizaciones.
 
